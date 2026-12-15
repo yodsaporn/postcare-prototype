@@ -57,7 +57,7 @@ nav button:hover{background:var(--soft)}
 .browser .scr{border-radius:0 0 12px 12px;aspect-ratio:1440/900}
 .scr{position:relative;overflow:auto;background:#fff;scrollbar-width:thin}
 .scr .in{position:relative}
-.fit .scr{overflow:hidden;background:var(--side,#fff)}
+.fit .scr{overflow:hidden;background:var(--edge,none) 0 0/100% 100% no-repeat,var(--side,#fff)}
 .fit .scr .in{height:100%;margin-inline:auto}
 .fit .scr .in img{height:100%;width:100%}
 .scr img{display:block;width:100%;height:auto}
@@ -170,14 +170,19 @@ function go(id, push = true){
     return `<button class="hs" data-to="${h.to}" title="${esc(h.label)} → ${esc(byId[h.to].title)}" aria-label="${esc(h.label)} ไปหน้า ${esc(byId[h.to].title)}" style="left:${x / W * 100}%;top:${y / H * 100}%;width:${w / W * 100}%;height:${hh / H * 100}%"></button>`;
   }).join('');
   const inner = `<div class="scr${show ? ' show' : ''}" id="scr"><div class="in" style="aspect-ratio:${W}/${H}"><img src="${s.img}" alt="${esc(s.title)}" width="${W}" height="${H}">${hs}</div></div>`;
-  $('frame').className = (g === 'admin' ? 'browser' : 'phone') + (fit ? ' fit' : '');
+  // ย่อทั้งหน้าเฉพาะหน้าที่ยาวไม่เกิน 1.35 เท่าของจอ หน้าที่ยาวกว่านั้นถ้าย่อจะอ่านไม่ออก ให้เลื่อนในจอแทน
+  const tall = (H / W) / (g === 'admin' ? 900 / 1440 : 820 / 402);
+  const fitThis = fit && tall <= 1.35;
+  $('frame').className = (g === 'admin' ? 'browser' : 'phone') + (fitThis ? ' fit' : '');
   $('frame').innerHTML = g === 'admin' ? `<div class="url">admin.postcare / ${esc(label(s))}</div>` + inner
     : `<div class="dev"><div class="di"></div><div class="sb"><span>9:41</span><i>${ICONS}</i></div>${inner}<div class="hi"></div></div>`;
-  if (g !== 'admin') tintBar($('frame').querySelector('img'));
+  const im = $('frame').querySelector('img');
+  if (g !== 'admin') tintBar(im);
+  edgeFill(im);
   size();
   $('code').textContent = s.id + ' · ' + GROUPS[g];
   $('name').textContent = label(s);
-  $('sub').textContent = H > (g === 'admin' ? 900 : 844) ? (fit ? 'หน้านี้ยาว ย่อให้เห็นทั้งหน้า กดปิด "ย่อให้เห็นทั้งหน้า" เพื่อดูขนาดจริงแล้วเลื่อนในจอ' : 'หน้านี้ยาว เลื่อนในจอเพื่อดูส่วนล่าง') : '';
+  $('sub').textContent = tall > 1.04 ? (fitThis ? 'ย่อให้เห็นทั้งหน้าแล้ว ปิด "ย่อให้เห็นทั้งหน้า" เพื่อดูขนาดจริง' : 'หน้านี้ยาวมาก เลื่อนในจอเพื่อดูส่วนล่าง') : '';
   const seen = new Set();
   const links = [...s.hotspots.filter(h => byId[h.to] && h.to !== id).map(h => [h.label, h.to]), ...(EXTRA[id] || [])]
     .filter(([l, t]) => { const k = l + t; if (seen.has(k)) return false; seen.add(k); return true; });
@@ -201,10 +206,6 @@ function tintBar(img){
       const x = c.getContext('2d'); x.drawImage(img, 0, 0, img.naturalWidth, 4, 0, 0, 8, 1);
       const [r, g, b] = x.getImageData(4, 0, 1, 1).data;
       const bar = $('frame').querySelector('.sb');
-      const c2 = document.createElement('canvas'); c2.width = 1; c2.height = 1;
-      c2.getContext('2d').drawImage(img, 0, img.naturalHeight / 2, 2, 2, 0, 0, 1, 1);
-      const [r2, g2, b2] = c2.getContext('2d').getImageData(0, 0, 1, 1).data;
-      $('frame').style.setProperty('--side', `rgb(${r2},${g2},${b2})`);
       bar.style.setProperty('--sbg', `rgb(${r},${g},${b})`);
       bar.style.setProperty('--sbc', (r * .299 + g * .587 + b * .114) > 150 ? '#000' : '#fff');
     } catch (e) {}
@@ -219,6 +220,22 @@ function size(){
   document.documentElement.style.setProperty('--avail', Math.max(360, innerHeight - top - pad) + 'px');
 }
 addEventListener('resize', size);
+
+// ขอบสองข้างตอนย่อทั้งหน้า: ยืดสีคอลัมน์ซ้ายสุด / ขวาสุดของภาพในแต่ละแถว ให้แถบหัวและพื้นหลังต่อเต็มจอ
+function edgeFill(img){
+  const set = () => {
+    try {
+      const w = img.naturalWidth, h = img.naturalHeight, c = document.createElement('canvas');
+      c.width = 2; c.height = h;
+      const x = c.getContext('2d');
+      x.drawImage(img, 1, 0, 1, h, 0, 0, 1, h);
+      x.drawImage(img, w - 2, 0, 1, h, 1, 0, 1, h);
+      $('frame').style.setProperty('--edge', `url(${c.toDataURL()})`);
+    } catch (e) {}
+  };
+  $('frame').style.removeProperty('--edge');
+  img.complete ? set() : img.addEventListener('load', set, { once: true });
+}
 
 function setOver(v){ over = v; document.body.classList.toggle('over', v); $('ov').setAttribute('aria-pressed', v); }
 
@@ -236,7 +253,6 @@ $('ov').addEventListener('click', () => setOver(!over));
 $('fit').setAttribute('aria-pressed', fit);
 $('fit').addEventListener('click', () => {
   fit = !fit; $('fit').setAttribute('aria-pressed', fit);
-  $('frame').classList.toggle('fit', fit);
   try { localStorage.setItem('pc-fit', fit ? '1' : '0'); } catch (e) {}
   go(cur);
 });
