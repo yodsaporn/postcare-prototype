@@ -173,9 +173,9 @@ function go(id, push = true){
     return `<button class="hs" data-to="${h.to}" title="${esc(h.label)} → ${esc(byId[h.to].title)}" aria-label="${esc(h.label)} ไปหน้า ${esc(byId[h.to].title)}" style="left:${x / W * 100}%;top:${y / H * 100}%;width:${w / W * 100}%;height:${hh / H * 100}%"></button>`;
   }).join('') + (BACK.has(id) ? `<button class="hs back" data-back="1" title="ย้อนกลับ" aria-label="ย้อนกลับ" style="left:${4 / W * 100}%;top:${6 / H * 100}%;width:${56 / W * 100}%;height:${56 / H * 100}%"></button>` : '');
   const inner = `<div class="scr${show ? ' show' : ''}" id="scr"><div class="in" style="aspect-ratio:${W}/${H}"><img src="${s.img}" alt="${esc(s.title)}" width="${W}" height="${H}">${hs}</div></div>`;
-  // ย่อทั้งหน้าเฉพาะหน้าที่ยาวไม่เกิน 1.35 เท่าของจอ หน้าที่ยาวกว่านั้นถ้าย่อจะอ่านไม่ออก ให้เลื่อนในจอแทน
+  // ย่อเฉพาะหน้าที่ยาวเกินจอไม่ถึง 10% (แทบไม่เห็นขอบ) หน้าที่ยาวกว่านั้นถ้าย่อการ์ดจะหดจนดูแปลก ให้เต็มความกว้างแล้วเลื่อนในจอแทน
   const tall = (H / W) / (g === 'admin' ? 900 / 1440 : 820 / 402);
-  const fitThis = fit && tall <= 1.35;
+  const fitThis = fit && tall <= 1.1;
   $('frame').className = (g === 'admin' ? 'browser' : 'phone') + (fitThis ? ' fit' : '');
   $('frame').innerHTML = g === 'admin' ? `<div class="url">admin.postcare / ${esc(label(s))}</div>` + inner
     : `<div class="dev"><div class="di"></div><div class="sb"><span>9:41</span><i>${ICONS}</i></div>${inner}<div class="hi"></div></div>`;
@@ -185,7 +185,7 @@ function go(id, push = true){
   size();
   $('code').textContent = s.id + ' · ' + GROUPS[g];
   $('name').textContent = label(s);
-  $('sub').textContent = tall > 1.04 ? (fitThis ? 'ย่อให้เห็นทั้งหน้าแล้ว ปิด "ย่อให้เห็นทั้งหน้า" เพื่อดูขนาดจริง' : 'หน้านี้ยาวมาก เลื่อนในจอเพื่อดูส่วนล่าง') : '';
+  $('sub').textContent = tall > 1.1 ? 'หน้านี้ยาวกว่าจอ เลื่อนในจอเพื่อดูส่วนล่าง' : '';
   const seen = new Set();
   const links = [...s.hotspots.filter(h => byId[h.to] && h.to !== id).map(h => [h.label, h.to]), ...(EXTRA[id] || [])]
     .filter(([l, t]) => { const k = l + t; if (seen.has(k)) return false; seen.add(k); return true; });
