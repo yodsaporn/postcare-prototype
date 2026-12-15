@@ -39,7 +39,7 @@ nav button:hover{background:var(--soft)}
 #pick{display:none}
 .stage{overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:28px 16px}
 /* iPhone 17: จอ 402×874 pt, Dynamic Island, แถบสถานะ 9:41 */
-.phone{position:relative;width:min(426px,100%,calc((100vh - 120px) * 426 / 898));min-width:280px;padding:12px;border-radius:66px;background:linear-gradient(145deg,#3a3c41,#16171a 55%,#2a2b2f);box-shadow:0 40px 70px -35px rgba(0,0,0,.55),inset 0 0 0 1.5px #5b5e64,inset 0 0 0 4px #101114}
+.phone{position:relative;flex:none;width:min(426px,100%,calc(var(--avail,780px) * 426 / 898));min-width:200px;padding:12px;border-radius:66px;background:linear-gradient(145deg,#3a3c41,#16171a 55%,#2a2b2f);box-shadow:0 40px 70px -35px rgba(0,0,0,.55),inset 0 0 0 1.5px #5b5e64,inset 0 0 0 4px #101114}
 .phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:2px;background:#2c2d31}
 .phone::before{left:-3px;top:20%;height:9%;box-shadow:0 60px 0 #2c2d31}
 .phone::after{right:-3px;top:27%;height:14%}
@@ -53,9 +53,13 @@ nav button:hover{background:var(--soft)}
 .browser{width:min(1100px,100%);border-radius:12px;background:#d9dde5;box-shadow:0 30px 60px -30px rgba(0,0,0,.4);padding-top:36px;position:relative}
 .browser::before{content:"";position:absolute;left:14px;top:13px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 #febc2e,32px 0 #28c840}
 .browser .url{position:absolute;left:70px;right:14px;top:7px;height:22px;border-radius:6px;background:#fff;color:#555;font-size:12px;line-height:22px;padding:0 10px}
-.browser .scr{border-radius:0 0 12px 12px;height:min(720px,calc(100vh - 190px));min-height:360px}
+.browser{width:min(1100px,100%,calc((var(--avail,780px) - 36px) * 1440 / 900))}
+.browser .scr{border-radius:0 0 12px 12px;aspect-ratio:1440/900}
 .scr{position:relative;overflow:auto;background:#fff;scrollbar-width:thin}
 .scr .in{position:relative}
+.fit .scr{overflow:hidden;background:var(--side,#fff)}
+.fit .scr .in{height:100%;margin-inline:auto}
+.fit .scr .in img{height:100%;width:100%}
 .scr img{display:block;width:100%;height:auto}
 .hs{position:absolute;border:0;padding:0;background:transparent;border-radius:10px}
 .show .hs,.flash .hs{background:color-mix(in srgb,var(--acc) 22%,transparent);outline:2px solid var(--acc)}
@@ -85,7 +89,8 @@ aside h3{font-size:14px;margin:18px 0 8px}
 .grid button:hover .th{outline:3px solid var(--acc)}
 .over main>*{display:none}.over .grid{display:grid}
 @media(max-width:1100px){main{grid-template-columns:220px minmax(0,1fr)}aside{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}main{height:auto}.stage{overflow:visible}}
-@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}nav{display:none}#pick{display:block;width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px}.stage{padding:16px 8px;flex-direction:column;gap:12px;align-items:stretch}.phone{margin:auto}.tools{margin-left:0}}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}nav{display:none}#pick{display:block;width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px}.stage{padding:8px 8px 12px;flex-direction:column;gap:8px;align-items:stretch}.phone{margin:0 auto;padding:8px;border-radius:52px}.phone .dev{border-radius:44px}header{padding:8px 10px;gap:6px}header h1{display:none}.tabs,.tools{gap:4px;margin:0}.tabs button,.tools button{min-height:40px;padding:0 11px;font-size:14px}.tools{width:100%}.tools button{flex:1}.long{display:none}}
+@media(min-width:761px){.short{display:none}}
 @media(prefers-reduced-motion:reduce){.flash .hs{animation:none}}
 </style>
 </head>
@@ -98,8 +103,9 @@ aside h3{font-size:14px;margin:18px 0 8px}
     <button data-k="admin">Web admin</button>
   </div>
   <div class="tools">
-    <button id="hot" aria-pressed="false">แสดงจุดที่กดได้</button>
-    <button id="ov" aria-pressed="false">ภาพรวมทุกหน้า</button>
+    <button id="fit" aria-pressed="true"><span class="long">ย่อให้เห็นทั้งหน้า</span><span class="short">ทั้งหน้า</span></button>
+    <button id="hot" aria-pressed="false"><span class="long">แสดงจุดที่กดได้</span><span class="short">จุดกด</span></button>
+    <button id="ov" aria-pressed="false"><span class="long">ภาพรวมทุกหน้า</span><span class="short">ภาพรวม</span></button>
   </div>
 </header>
 <main>
@@ -128,7 +134,8 @@ const SECTIONS = {"customer": [["เข้าสู่ระบบ", ["C01", "C0
 const byId = Object.fromEntries(S.map(s => [s.id, s]));
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label = s => s.title.replace(/^\S+\s/, '');
-let cur = S[0].id, show = false, over = false;
+let cur = S[0].id, show = false, over = false, fit = true;
+try { fit = localStorage.getItem('pc-fit') !== '0'; } catch (e) {}
 const $ = id => document.getElementById(id);
 
 function list(g){ return S.filter(s => s.group === g); }
@@ -162,14 +169,15 @@ function go(id, push = true){
     const x = Math.max(0, h.x - padX), y = Math.max(0, h.y - padY), w = Math.min(W - x, h.w + padX * 2), hh = h.h + padY * 2;
     return `<button class="hs" data-to="${h.to}" title="${esc(h.label)} → ${esc(byId[h.to].title)}" aria-label="${esc(h.label)} ไปหน้า ${esc(byId[h.to].title)}" style="left:${x / W * 100}%;top:${y / H * 100}%;width:${w / W * 100}%;height:${hh / H * 100}%"></button>`;
   }).join('');
-  const inner = `<div class="scr${show ? ' show' : ''}" id="scr"><div class="in"><img src="${s.img}" alt="${esc(s.title)}" width="${W}" height="${H}">${hs}</div></div>`;
-  $('frame').className = g === 'admin' ? 'browser' : 'phone';
+  const inner = `<div class="scr${show ? ' show' : ''}" id="scr"><div class="in" style="aspect-ratio:${W}/${H}"><img src="${s.img}" alt="${esc(s.title)}" width="${W}" height="${H}">${hs}</div></div>`;
+  $('frame').className = (g === 'admin' ? 'browser' : 'phone') + (fit ? ' fit' : '');
   $('frame').innerHTML = g === 'admin' ? `<div class="url">admin.postcare / ${esc(label(s))}</div>` + inner
     : `<div class="dev"><div class="di"></div><div class="sb"><span>9:41</span><i>${ICONS}</i></div>${inner}<div class="hi"></div></div>`;
   if (g !== 'admin') tintBar($('frame').querySelector('img'));
+  size();
   $('code').textContent = s.id + ' · ' + GROUPS[g];
   $('name').textContent = label(s);
-  $('sub').textContent = H > (g === 'admin' ? 900 : 844) ? 'หน้านี้ยาว เลื่อนในจอเพื่อดูส่วนล่าง' : '';
+  $('sub').textContent = H > (g === 'admin' ? 900 : 844) ? (fit ? 'หน้านี้ยาว ย่อให้เห็นทั้งหน้า กดปิด "ย่อให้เห็นทั้งหน้า" เพื่อดูขนาดจริงแล้วเลื่อนในจอ' : 'หน้านี้ยาว เลื่อนในจอเพื่อดูส่วนล่าง') : '';
   const seen = new Set();
   const links = [...s.hotspots.filter(h => byId[h.to] && h.to !== id).map(h => [h.label, h.to]), ...(EXTRA[id] || [])]
     .filter(([l, t]) => { const k = l + t; if (seen.has(k)) return false; seen.add(k); return true; });
@@ -193,12 +201,24 @@ function tintBar(img){
       const x = c.getContext('2d'); x.drawImage(img, 0, 0, img.naturalWidth, 4, 0, 0, 8, 1);
       const [r, g, b] = x.getImageData(4, 0, 1, 1).data;
       const bar = $('frame').querySelector('.sb');
+      const c2 = document.createElement('canvas'); c2.width = 1; c2.height = 1;
+      c2.getContext('2d').drawImage(img, 0, img.naturalHeight / 2, 2, 2, 0, 0, 1, 1);
+      const [r2, g2, b2] = c2.getContext('2d').getImageData(0, 0, 1, 1).data;
+      $('frame').style.setProperty('--side', `rgb(${r2},${g2},${b2})`);
       bar.style.setProperty('--sbg', `rgb(${r},${g},${b})`);
       bar.style.setProperty('--sbc', (r * .299 + g * .587 + b * .114) > 150 ? '#000' : '#fff');
     } catch (e) {}
   };
   img.complete ? set() : img.addEventListener('load', set, { once: true });
 }
+
+// ให้กรอบสูงพอดีพื้นที่ที่เหลือของหน้าจอ ไม่ต้องเลื่อนหน้า
+function size(){
+  const top = $('frame').getBoundingClientRect().top + scrollY;
+  const pad = matchMedia('(max-width:760px)').matches ? 12 : 28;
+  document.documentElement.style.setProperty('--avail', Math.max(360, innerHeight - top - pad) + 'px');
+}
+addEventListener('resize', size);
 
 function setOver(v){ over = v; document.body.classList.toggle('over', v); $('ov').setAttribute('aria-pressed', v); }
 
@@ -213,6 +233,13 @@ document.addEventListener('click', e => {
 $('pick').addEventListener('change', e => go(e.target.value));
 $('hot').addEventListener('click', () => { show = !show; $('hot').setAttribute('aria-pressed', show); $('scr')?.classList.toggle('show', show); });
 $('ov').addEventListener('click', () => setOver(!over));
+$('fit').setAttribute('aria-pressed', fit);
+$('fit').addEventListener('click', () => {
+  fit = !fit; $('fit').setAttribute('aria-pressed', fit);
+  $('frame').classList.toggle('fit', fit);
+  try { localStorage.setItem('pc-fit', fit ? '1' : '0'); } catch (e) {}
+  go(cur);
+});
 document.addEventListener('keydown', e => {
   if (e.target.matches('select,input')) return;
   if (e.key === 'ArrowRight' && !$('next').disabled) go($('next').dataset.to);
