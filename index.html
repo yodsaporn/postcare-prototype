@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostCare mockup prototype</title>
+<meta name="claude:search" content="Clickable mockup prototype of the PostCare app, built from real screenshots of every screen: the customer mobile app, the postal staff mobile app and the web admin dashboard. Pick a screen from the list or tap the highlighted buttons inside the phone or browser frame to move through each flow. Works like a Figma or InVision click-through prototype with an overview grid of all screens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Anuphan:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f2,#15171b);--panel:light-dark(#ffffff,#1e2126);--ink:light-dark(#1d1b19,#eeeae6);--mute:light-dark(#6b6560,#a19b95);--line:light-dark(#e6e1dc,#2e3238);--acc:#e8743b;--soft:light-dark(#fff1e8,#3a2a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-g=staff]{--acc:#c8102e;--soft:light-dark(#fdeaed,#3a1d22)}
+[data-g=admin]{--acc:#1b2a5e;--soft:light-dark(#e8ecf7,#1f2740)}
+:root[data-theme=dark] [data-g=admin],:root:not([data-theme=light]) [data-g=admin]{--acc:light-dark(#1b2a5e,#8ea6ff)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;line-height:1.1;margin:0}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px max(16px,2vw);background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:22px}
+header h1 small{display:block;font:400 13px "IBM Plex Sans Thai",sans-serif;color:var(--mute);margin-top:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.tools button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+.tools button[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}
+main{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;height:calc(100% - 77px)}
+nav{border-right:1px solid var(--line);overflow:auto;padding:10px 8px;background:var(--panel)}
+nav h2{font-size:13px;color:var(--mute);font-weight:600;font-family:inherit;padding:14px 10px 6px}
+nav button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;min-height:40px;padding:8px 10px;border:0;border-radius:8px;background:transparent;font-size:14px}
+nav button b{flex:none;width:44px;font-weight:600;color:var(--acc)}
+nav button[aria-current=true]{background:var(--soft);font-weight:600}
+nav button:hover{background:var(--soft)}
+#pick{display:none}
+.stage{overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:28px 16px}
+.phone{width:min(390px,100%);border-radius:44px;padding:12px;background:#111;box-shadow:0 30px 60px -30px rgba(0,0,0,.45),inset 0 0 0 2px #333}
+.phone .scr{border-radius:32px;height:min(844px,calc(100vh - 190px));min-height:420px}
+.browser{width:min(1100px,100%);border-radius:12px;background:#d9dde5;box-shadow:0 30px 60px -30px rgba(0,0,0,.4);padding-top:36px;position:relative}
+.browser::before{content:"";position:absolute;left:14px;top:13px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 #febc2e,32px 0 #28c840}
+.browser .url{position:absolute;left:70px;right:14px;top:7px;height:22px;border-radius:6px;background:#fff;color:#555;font-size:12px;line-height:22px;padding:0 10px}
+.browser .scr{border-radius:0 0 12px 12px;height:min(720px,calc(100vh - 190px));min-height:360px}
+.scr{position:relative;overflow:auto;background:#fff;scrollbar-width:thin}
+.scr .in{position:relative}
+.scr img{display:block;width:100%;height:auto}
+.hs{position:absolute;border:0;padding:0;background:transparent;border-radius:10px}
+.show .hs,.flash .hs{background:color-mix(in srgb,var(--acc) 22%,transparent);outline:2px solid var(--acc)}
+.flash .hs{animation:fl .7s ease 1}
+@keyframes fl{from{opacity:1}to{opacity:.0}}
+aside{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:22px 20px}
+aside h2{font-size:26px;margin-bottom:4px}
+aside .code{color:var(--acc);font-weight:700}
+aside p{color:var(--mute);font-size:14px;margin:4px 0 16px}
+aside h3{font-size:14px;margin:18px 0 8px}
+.links{display:flex;flex-direction:column;gap:6px}
+.links button{display:flex;justify-content:space-between;gap:8px;text-align:left;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:14px}
+.links button span:last-child{color:var(--acc);font-weight:600;white-space:nowrap}
+.links button:hover{border-color:var(--acc)}
+.pager{display:flex;gap:8px;margin-top:20px}
+.pager button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.pager button:disabled{opacity:.4;cursor:default}
+.note{font-size:13px;color:var(--mute);margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.grid{display:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px;padding:24px max(16px,2vw);overflow:auto;grid-column:1/-1}
+[data-g=admin] .grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.grid button{border:0;background:transparent;padding:0;text-align:left;font-size:13px}
+.grid .th{aspect-ratio:390/844;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#fff;margin-bottom:6px}
+[data-g=admin] .grid .th{aspect-ratio:1440/900}
+.grid img{width:100%;display:block}
+.grid b{color:var(--acc)}
+.grid button:hover .th{outline:3px solid var(--acc)}
+.over main>*{display:none}.over .grid{display:grid}
+@media(max-width:1100px){main{grid-template-columns:220px minmax(0,1fr)}aside{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}main{height:auto}.stage{overflow:visible}}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}nav{display:none}#pick{display:block;width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px}.stage{padding:16px 8px;flex-direction:column;gap:12px;align-items:stretch}.phone{margin:auto}.tools{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.flash .hs{animation:none}}
+</style>
+</head>
+<body data-g="customer">
+<header>
+  <h1>PostCare prototype<small>ภาพหน้าจอจริงจากแอป · ข้อมูลตัวอย่างจาก mock</small></h1>
+  <div class="tabs" id="tabs">
+    <button data-k="customer">แอปลูกค้า</button>
+    <button data-k="staff">แอปเจ้าหน้าที่</button>
+    <button data-k="admin">Web admin</button>
+  </div>
+  <div class="tools">
+    <button id="hot" aria-pressed="false">แสดงจุดที่กดได้</button>
+    <button id="ov" aria-pressed="false">ภาพรวมทุกหน้า</button>
+  </div>
+</header>
+<main>
+  <nav id="nav" aria-label="รายการหน้าจอ"></nav>
+  <section class="stage">
+    <select id="pick" aria-label="เลือกหน้าจอ"></select>
+    <div id="frame"></div>
+  </section>
+  <aside>
+    <div><span class="code" id="code"></span></div>
+    <h2 id="name"></h2>
+    <p id="sub"></p>
+    <h3>ไปต่อจากหน้านี้</h3>
+    <div class="links" id="links"></div>
+    <div class="pager"><button id="prev">‹ ก่อนหน้า</button><button id="next">ถัดไป ›</button></div>
+    <div class="note">กดปุ่มในจอเพื่อไปหน้าถัดไปตาม flow · กดตรงที่ว่างจะกะพริบจุดที่กดได้ · ปุ่ม ← → เลื่อนหน้า · C16 (QR หมดอายุ) ถ่ายจาก mock ไม่ได้ เพราะ mock ชำระสำเร็จก่อนหมดเวลาเสมอ</div>
+  </aside>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+{
+const S = [{"id":"C01","group":"customer","title":"C01 เข้าสู่ระบบ","img":"shots/C01.webp","size":{"w":390,"h":844},"hotspots":[{"x":151.203125,"y":500,"w":87.59375,"h":26,"to":"C02","label":"รับรหัส OTP"},{"x":101.703125,"y":695,"w":186.59375,"h":26,"to":"P01","label":"เข้าสู่ระบบสำหรับเจ้าหน้าที่"}]},{"id":"C02","group":"customer","title":"C02 กรอก OTP","img":"shots/C02.webp","size":{"w":390,"h":844},"hotspots":[{"x":28,"y":152,"w":77.84375,"h":24,"to":"C01","label":"เปลี่ยนเบอร์"}]},{"id":"C03","group":"customer","title":"C03 สร้างบัญชี","img":"shots/C03.webp","size":{"w":390,"h":1058},"hotspots":[]},{"id":"C04","group":"customer","title":"C04 หน้าหลัก","img":"shots/C04.webp","size":{"w":390,"h":875},"hotspots":[{"x":144.453125,"y":261,"w":101.09375,"h":26,"to":"C10","label":"ติดตามสถานะ"},{"x":72,"y":728,"w":254,"h":22,"to":"C32","label":"Packet เริ่ม"},{"x":37,"y":479,"w":135,"h":44,"to":"C05","label":"เยี่ยมและถามไถ่ผู้สูงอายุ"},{"x":218,"y":479,"w":135,"h":44,"to":"C20","label":"รับ-ส่งเอกสาร ทำธุระแทน"},{"x":37,"y":657,"w":135,"h":22,"to":"C24","label":"สอนใช้มือถือและแอป"},{"x":218,"y":657,"w":135,"h":22,"to":"C28","label":"คุยกับเจ้าหน้าที่ใกล้บ้าน"},{"x":126.21875,"y":849,"w":40.0625,"h":18,"to":"C14","label":"การจอง"},{"x":220.5,"y":849,"w":46.5,"h":18,"to":"C12","label":"แจ้งเตือน"},{"x":328.71875,"y":849,"w":25.0625,"h":18,"to":"C13","label":"บัญชี"}]},{"id":"C05","group":"customer","title":"C05 เลือกผู้รับบริการ","img":"shots/C05.webp","size":{"w":390,"h":844},"hotspots":[{"x":176.125,"y":780,"w":37.75,"h":26,"to":"C06","label":"ถัดไป"}]},{"id":"C06","group":"customer","title":"C06 เลือกวันเวลา","img":"shots/C06.webp","size":{"w":390,"h":844},"hotspots":[{"x":176.125,"y":780,"w":37.75,"h":26,"to":"C07","label":"ถัดไป"}]},{"id":"C07","group":"customer","title":"C07 สรุปและเลือกวิธีชำระ","img":"shots/C07.webp","size":{"w":390,"h":844},"hotspots":[{"x":134.28125,"y":780,"w":121.421875,"h":26,"to":"C08","label":"ชำระเงิน ฿99.00"},{"x":74,"y":457,"w":278,"h":24,"to":"C08","label":"PromptPay QR"}]},{"id":"C08","group":"customer","title":"C08 ชำระเงิน PromptPay QR","img":"shots/C08.webp","size":{"w":390,"h":844},"hotspots":[{"x":139.578125,"y":784,"w":110.84375,"h":22,"to":"C07","label":"เปลี่ยนวิธีชำระเงิน"}]},{"id":"C09","group":"customer","title":"C09 จองสำเร็จ","img":"shots/C09.webp","size":{"w":390,"h":844},"hotspots":[{"x":144.453125,"y":712,"w":101.09375,"h":26,"to":"C19","label":"ติดตามสถานะ"},{"x":149.046875,"y":779,"w":91.890625,"h":26,"to":"C04","label":"กลับหน้าแรก"}]},{"id":"C14","group":"customer","title":"C14 การจองของฉัน","img":"shots/C14.webp","size":{"w":390,"h":955},"hotspots":[{"x":37,"y":289,"w":316,"h":22,"to":"C10","label":"ติดตามสถานะ ›"},{"x":37,"y":468,"w":316,"h":22,"to":"C17","label":"ดูรายละเอียด ›"},{"x":28.46875,"y":929,"w":40.5625,"h":18,"to":"C04","label":"หน้าแรก"},{"x":125.75,"y":929,"w":40.984375,"h":18,"to":"C14","label":"การจอง"},{"x":220.5,"y":929,"w":46.5,"h":18,"to":"C12","label":"แจ้งเตือน"},{"x":328.71875,"y":929,"w":25.0625,"h":18,"to":"C13","label":"บัญชี"},{"x":244.3125,"y":81,"w":74.359375,"h":22,"to":"C11","label":"ที่ผ่านมา"}]},{"id":"C19","group":"customer","title":"C19 สถานะ: รอเจ้าหน้าที่รับงาน","img":"shots/C19.webp","size":{"w":390,"h":867},"hotspots":[{"x":28.46875,"y":841,"w":40.5625,"h":18,"to":"C04","label":"หน้าแรก"},{"x":125.75,"y":841,"w":40.984375,"h":18,"to":"C14","label":"การจอง"}]},{"id":"C10","group":"customer","title":"C10 ติดตามสถานะ","img":"shots/C10.webp","size":{"w":390,"h":844},"hotspots":[{"x":133.109375,"y":609,"w":123.765625,"h":22,"to":"C17","label":"รายละเอียดการจอง"},{"x":28.46875,"y":818,"w":40.5625,"h":18,"to":"C04","label":"หน้าแรก"},{"x":125.75,"y":818,"w":40.984375,"h":18,"to":"C14","label":"การจอง"},{"x":220.5,"y":818,"w":46.5,"h":18,"to":"C12","label":"แจ้งเตือน"},{"x":328.71875,"y":818,"w":25.0625,"h":18,"to":"C13","label":"บัญชี"},{"x":297,"y":147,"w":56,"h":56,"to":"C10","label":"โทรหาเจ้าหน้าที่"}]},{"id":"C17","group":"customer","title":"C17 รายละเอียดการจอง","img":"shots/C17.webp","size":{"w":390,"h":844},"hotspots":[{"x":165.9375,"y":499,"w":58.109375,"h":26,"to":"C06","label":"เลื่อนนัด"},{"x":142.109375,"y":563,"w":105.78125,"h":26,"to":"C18","label":"ยกเลิกการจอง"},{"x":28.46875,"y":818,"w":40.5625,"h":18,"to":"C04","label":"หน้าแรก"},{"x":125.75,"y":818,"w":40.984375,"h":18,"to":"C14","label":"การจอง"},{"x":220.5,"y":818,"w":46.5,"h":18,"to":"C12","label":"แจ้งเตือน"},{"x":328.71875,"y":818,"w":25.0625,"h":18,"to":"C13","label":"บัญชี"}]},{"id":"C18","group":"customer","title":"C18 ยกเลิกการจอง","img":"shots/C18.webp","size":{"w":390,"h":989},"hotspots":[{"x":20,"y":756,"w":350,"h":54,"to":"C14","label":"ยืนยันยกเลิกการจอง"},{"x":16,"y":12,"w":44,"h":44,"to":"C17","label":"กลับ"}]},{"id":"C11","group":"customer","title":"C11 รายงานผลการเยี่ยม","img":"shots/C11.webp","size":{"w":390,"h":844},"hotspots":[{"x":137.484375,"y":630,"w":115.03125,"h":26,"to":"C15","label":"ให้คะแนนบริการ"},{"x":28.46875,"y":818,"w":40.5625,"h":18,"to":"C04","label":"หน้าแรก"},{"x":125.75,"y":818,"w":40.984375,"h":18,"to":"C14","label":"การจอง"},{"x":220.5,"y":818,"w":46.5,"h":18,"to":"C12","label":"แจ้งเตือน"},{"x":328.71875,"y":818,"w":25.0625,"h":18,"to":"C13","label":"บัญชี"}]},{"id":"C15","group":"customer","title":"C15 ให้คะแนนบริการ","img":"shots/C15.webp","size":{"w":390,"h":844},"hotspots":[{"x":20,"y":432,"w":350,"h":54,"to":"C11","label":"ส่งคะแนน"}]},{"id":"C20","group":"customer","title":"C20 Family Mission เลือกธุระ","img":"shots/C20.webp","size":{"w":390,"h":844},"hotspots":[{"x":176.125,"y":780,"w":37.75,"h":26,"to":"C21","label":"ถัดไป"}]},{"id":"C21","group":"customer","title":"C21 Family Mission รายละเอียด","img":"shots/C21.webp","size":{"w":390,"h":844},"hotspots":[{"x":176.125,"y":780,"w":37.75,"h":26,"to":"C22","label":"ถัดไป"}]},{"id":"C22","group":"customer","title":"C22 Family Mission สรุป","img":"shots/C22.webp","size":{"w":390,"h":844},"hotspots":[{"x":129.1875,"y":780,"w":131.625,"h":26,"to":"C08","label":"ชำระเงิน ฿949.00"}]},{"id":"C23","group":"customer","title":"C23 ผลการทำธุระ","img":"shots/C23.webp","size":{"w":390,"h":844},"hotspots":[{"x":137.484375,"y":645,"w":115.03125,"h":26,"to":"C15","label":"ให้คะแนนบริการ"},{"x":149.046875,"y":712,"w":91.890625,"h":26,"to":"C04","label":"กลับหน้าแรก"}]},{"id":"C24","group":"customer","title":"C24 Digital Buddy เลือกเรื่อง","img":"shots/C24.webp","size":{"w":390,"h":844},"hotspots":[{"x":176.125,"y":780,"w":37.75,"h":26,"to":"C25","label":"ถัดไป"}]},{"id":"C25","group":"customer","title":"C25 Digital Buddy นัดวันเวลา","img":"shots/C25.webp","size":{"w":390,"h":844},"hotspots":[{"x":176.125,"y":780,"w":37.75,"h":26,"to":"C26","label":"ถัดไป"}]},{"id":"C26","group":"customer","title":"C26 Digital Buddy สรุป","img":"shots/C26.webp","size":{"w":390,"h":844},"hotspots":[{"x":134.28125,"y":780,"w":121.421875,"h":26,"to":"C08","label":"ชำระเงิน ฿99.00"}]},{"id":"C27","group":"customer","title":"C27 สรุปบทเรียน","img":"shots/C27.webp","size":{"w":390,"h":844},"hotspots":[{"x":105.703125,"y":645,"w":178.59375,"h":26,"to":"C24","label":"จองสอนต่อเรื่องมิจฉาชีพ"},{"x":149.046875,"y":712,"w":91.890625,"h":26,"to":"C04","label":"กลับหน้าแรก"}]},{"id":"C28","group":"customer","title":"C28 Family Connect","img":"shots/C28.webp","size":{"w":390,"h":844},"hotspots":[{"x":136.890625,"y":213,"w":116.203125,"h":26,"to":"C29","label":"แชทกับเจ้าหน้าที่"},{"x":89,"y":543,"w":236,"h":22,"to":"C30","label":"นัดวิดีโอคอลกับคุณพ่อ"},{"x":89,"y":417,"w":236,"h":22,"to":"C31","label":"เพิ่มผู้รับบริการ"}]},{"id":"C29","group":"customer","title":"C29 แชทกับเจ้าหน้าที่","img":"shots/C29.webp","size":{"w":390,"h":844},"hotspots":[]},{"id":"C30","group":"customer","title":"C30 นัดวิดีโอคอล","img":"shots/C30.webp","size":{"w":390,"h":948},"hotspots":[]},{"id":"C31","group":"customer","title":"C31 เพิ่มผู้รับบริการ","img":"shots/C31.webp","size":{"w":390,"h":844},"hotspots":[]},{"id":"C12","group":"customer","title":"C12 แจ้งเตือน","img":"shots/C12.webp","size":{"w":390,"h":844},"hotspots":[{"x":37,"y":257,"w":316,"h":22,"to":"C10","label":"ติดตามสถานะ ›"},{"x":37,"y":421,"w":316,"h":22,"to":"C13c","label":"ดูใบเสร็จ ›"},{"x":37,"y":607,"w":316,"h":22,"to":"C11","label":"ดูรายงานผล ›"},{"x":28.46875,"y":818,"w":40.5625,"h":18,"to":"C04","label":"หน้าแรก"},{"x":126.21875,"y":818,"w":40.0625,"h":18,"to":"C14","label":"การจอง"},{"x":220.03125,"y":818,"w":47.4375,"h":18,"to":"C12","label":"แจ้งเตือน"},{"x":328.71875,"y":818,"w":25.0625,"h":18,"to":"C13","label":"บัญชี"}]},{"id":"C13","group":"customer","title":"C13 บัญชี","img":"shots/C13.webp","size":{"w":390,"h":844},"hotspots":[{"x":311.375,"y":100,"w":33.625,"h":22,"to":"C13a","label":"แก้ไข"},{"x":292.28125,"y":212,"w":44.71875,"h":22,"to":"C37","label":"ต่ออายุ"},{"x":85,"y":309,"w":240,"h":24,"to":"C13b","label":"ประวัติการจองและใบเสร็จ"},{"x":85,"y":370,"w":240,"h":24,"to":"C35","label":"Packet และการชำระเงิน"},{"x":85,"y":448,"w":268,"h":24,"to":"C01","label":"ออกจากระบบ"},{"x":28.46875,"y":818,"w":40.5625,"h":18,"to":"C04","label":"หน้าแรก"},{"x":126.21875,"y":818,"w":40.0625,"h":18,"to":"C14","label":"การจอง"},{"x":220.5,"y":818,"w":46.5,"h":18,"to":"C12","label":"แจ้งเตือน"},{"x":328.578125,"y":818,"w":25.34375,"h":18,"to":"C13","label":"บัญชี"}]},{"id":"C13a","group":"customer","title":"C13a แก้ไขโปรไฟล์","img":"shots/C13a.webp","size":{"w":390,"h":844},"hotspots":[{"x":173.578125,"y":780,"w":42.828125,"h":26,"to":"C13","label":"บันทึก"}]},{"id":"C13b","group":"customer","title":"C13b ประวัติการจองและใบเสร็จ","img":"shots/C13b.webp","size":{"w":390,"h":908},"hotspots":[{"x":73,"y":357,"w":217.375,"h":22,"to":"C13c","label":"PC-2612-0344"}]},{"id":"C13c","group":"customer","title":"C13c ใบเสร็จ","img":"shots/C13c.webp","size":{"w":390,"h":844},"hotspots":[]},{"id":"C32","group":"customer","title":"C32 เลือกแพ็ก Packet","img":"shots/C32.webp","size":{"w":390,"h":844},"hotspots":[{"x":107.109375,"y":780,"w":175.78125,"h":26,"to":"C33","label":"แพ็ก 1 เดือน ฿349"}]},{"id":"C33","group":"customer","title":"C33 สรุปแพ็ก","img":"shots/C33.webp","size":{"w":390,"h":844},"hotspots":[{"x":129.1875,"y":780,"w":131.625,"h":26,"to":"C33a","label":"ชำระเงิน ฿349.00"}]},{"id":"C33a","group":"customer","title":"C33a ชำระค่าแพ็ก (QR)","img":"shots/C33a.webp","size":{"w":390,"h":844},"hotspots":[]},{"id":"C34","group":"customer","title":"C34 ซื้อ Packet สำเร็จ","img":"shots/C34.webp","size":{"w":390,"h":844},"hotspots":[{"x":133.171875,"y":718,"w":123.65625,"h":26,"to":"C35","label":"ดู Packet ของฉัน"},{"x":153.96875,"y":784,"w":82.0625,"h":22,"to":"C04","label":"กลับหน้าหลัก"}]},{"id":"C35","group":"customer","title":"C35 Packet ของฉัน","img":"shots/C35.webp","size":{"w":390,"h":844},"hotspots":[{"x":154.53125,"y":639,"w":80.921875,"h":26,"to":"C37","label":"เปลี่ยนแพ็ก"},{"x":37,"y":319,"w":256,"h":22,"to":"C36","label":"ต่ออายุอัตโนมัติ"}]},{"id":"C36","group":"customer","title":"C36 ยกเลิกต่ออายุ","img":"shots/C36.webp","size":{"w":390,"h":844},"hotspots":[{"x":124.84375,"y":722,"w":140.296875,"h":26,"to":"C35","label":"ยืนยันยกเลิกต่ออายุ"},{"x":166.828125,"y":784,"w":56.34375,"h":22,"to":"C35","label":"ไม่ยกเลิก"}]},{"id":"C37","group":"customer","title":"C37 ต่ออายุแพ็ก","img":"shots/C37.webp","size":{"w":390,"h":844},"hotspots":[{"x":37,"y":227,"w":288,"h":24,"to":"C33","label":"ต่อแพ็กเดิม"},{"x":166.171875,"y":444,"w":57.640625,"h":22,"to":"C32","label":"ดูแพ็กอื่น"}]},{"id":"P01","group":"staff","title":"P01 เข้าสู่ระบบเจ้าหน้าที่","img":"shots/P01.webp","size":{"w":390,"h":844},"hotspots":[{"x":108.515625,"y":468,"w":200.96875,"h":26,"to":"P02","label":"เข้าสู่ระบบด้วยบัญชีพนักงาน"}]},{"id":"P02","group":"staff","title":"P02 หน้าหลักเจ้าหน้าที่","img":"shots/P02.webp","size":{"w":390,"h":844},"hotspots":[{"x":89,"y":124,"w":179.109375,"h":22,"to":"P20","label":"ข้อความจากครอบครัว"},{"x":294.5,"y":226,"w":39.5,"h":26,"to":"P03","label":"ดูงาน"},{"x":97,"y":323,"w":220,"h":22,"to":"P08","label":"เงินสดที่ต้องส่งวันนี้"},{"x":37,"y":503,"w":280,"h":24,"to":"P04","label":"สมชาย ใจดี"},{"x":87.359375,"y":818,"w":20.28125,"h":18,"to":"P02","label":"งาน"},{"x":279.96875,"y":818,"w":25.0625,"h":18,"to":"P09","label":"บัญชี"},{"x":314,"y":21,"w":56,"h":56,"to":"P10","label":"แจ้งเตือน"}]},{"id":"P03","group":"staff","title":"P03 งานรอรับ","img":"shots/P03.webp","size":{"w":390,"h":844},"hotspots":[{"x":165.296875,"y":368,"w":59.40625,"h":26,"to":"P04","label":"รับงานนี้"},{"x":87.359375,"y":818,"w":20.28125,"h":18,"to":"P02","label":"งาน"},{"x":279.96875,"y":818,"w":25.0625,"h":18,"to":"P09","label":"บัญชี"}]},{"id":"P10","group":"staff","title":"P10 แจ้งเตือนเจ้าหน้าที่","img":"shots/P10.webp","size":{"w":390,"h":844},"hotspots":[{"x":73,"y":135,"w":194.296875,"h":24,"to":"P04","label":"มีงานมอบหมายให้คุณ"},{"x":73,"y":287,"w":194.296875,"h":24,"to":"P20","label":"ครอบครัวส่งข้อความถึงคุณ"}]},{"id":"P04","group":"staff","title":"P04 เส้นทางและรายละเอียดงาน","img":"shots/P04.webp","size":{"w":390,"h":844},"hotspots":[{"x":134.53125,"y":590,"w":120.921875,"h":26,"to":"P11","label":"ถึงบ้านลูกค้าแล้ว"},{"x":142.03125,"y":652,"w":105.9375,"h":22,"to":"P12","label":"ไม่พบผู้รับบริการ"},{"x":152.59375,"y":710,"w":84.8125,"h":22,"to":"P13","label":"ขอยกเลิกงาน"}]},{"id":"P04b","group":"staff","title":"P04b เส้นทาง (งานเก็บเงินสด)","img":"shots/P04b.webp","size":{"w":390,"h":844},"hotspots":[{"x":134.53125,"y":548,"w":120.921875,"h":26,"to":"P11","label":"ถึงบ้านลูกค้าแล้ว"},{"x":142.03125,"y":610,"w":105.9375,"h":22,"to":"P12","label":"ไม่พบผู้รับบริการ"},{"x":152.59375,"y":668,"w":84.8125,"h":22,"to":"P13","label":"ขอยกเลิกงาน"}]},{"id":"P11","group":"staff","title":"P11 ขอความยินยอม","img":"shots/P11.webp","size":{"w":390,"h":894},"hotspots":[{"x":20,"y":712,"w":350,"h":54,"to":"P05","label":"ยินยอมและเริ่มบันทึก"},{"x":102.828125,"y":834,"w":184.328125,"h":22,"to":"P05","label":"ไม่ยินยอม · เยี่ยมแบบไม่บันทึก"}]},{"id":"P05","group":"staff","title":"P05 บันทึกการเยี่ยม","img":"shots/P05.webp","size":{"w":390,"h":1298},"hotspots":[{"x":161.546875,"y":273,"w":94.890625,"h":26,"to":"P21","label":"เปิดวิดีโอคอล"},{"x":20,"y":1114,"w":350,"h":54,"to":"P07","label":"ส่งรายงานให้ครอบครัว"},{"x":165.3125,"y":1233,"w":87.375,"h":26,"to":"P14","label":"แจ้งเหตุด่วน"}]},{"id":"P21","group":"staff","title":"P21 วิดีโอคอล","img":"shots/P21.webp","size":{"w":390,"h":844},"hotspots":[{"x":78.203125,"y":779,"w":233.578125,"h":26,"to":"P05","label":"จบสายและกลับไปบันทึกการเยี่ยม"}]},{"id":"P06","group":"staff","title":"P06 รับเงินสด","img":"shots/P06.webp","size":{"w":390,"h":844},"hotspots":[{"x":120.75,"y":468,"w":148.5,"h":26,"to":"P07","label":"ยืนยันรับเงิน ฿99.00"}]},{"id":"P07","group":"staff","title":"P07 ปิดงานสำเร็จ","img":"shots/P07.webp","size":{"w":390,"h":844},"hotspots":[{"x":149.046875,"y":424,"w":91.890625,"h":26,"to":"P02","label":"กลับหน้าแรก"}]},{"id":"P07b","group":"staff","title":"P07b ปิดงานสำเร็จ (เงินสด)","img":"shots/P07b.webp","size":{"w":390,"h":844},"hotspots":[{"x":149.046875,"y":424,"w":91.890625,"h":26,"to":"P02","label":"กลับหน้าแรก"}]},{"id":"P12","group":"staff","title":"P12 ไม่พบผู้รับบริการ","img":"shots/P12.webp","size":{"w":390,"h":844},"hotspots":[]},{"id":"P13","group":"staff","title":"P13 ขอยกเลิกงาน","img":"shots/P13.webp","size":{"w":390,"h":1066},"hotspots":[]},{"id":"P14","group":"staff","title":"P14 แจ้งเหตุฉุกเฉิน","img":"shots/P14.webp","size":{"w":390,"h":954},"hotspots":[]},{"id":"P22","group":"staff","title":"P22 คิวรอส่ง (ออฟไลน์)","img":"shots/P22.webp","size":{"w":390,"h":844},"hotspots":[]},{"id":"P16","group":"staff","title":"P16 Family Mission รายการธุระ","img":"shots/P16.webp","size":{"w":390,"h":844},"hotspots":[{"x":149.78125,"y":712,"w":90.4375,"h":26,"to":"P17","label":"เริ่มบันทึกผล"}]},{"id":"P17","group":"staff","title":"P17 Family Mission บันทึกผล","img":"shots/P17.webp","size":{"w":390,"h":844},"hotspots":[]},{"id":"P18","group":"staff","title":"P18 Digital Buddy เช็กลิสต์การสอน","img":"shots/P18.webp","size":{"w":390,"h":844},"hotspots":[{"x":102.78125,"y":712,"w":184.421875,"h":26,"to":"P19","label":"จบการสอนและประเมินผล"}]},{"id":"P19","group":"staff","title":"P19 Digital Buddy ประเมินผล","img":"shots/P19.webp","size":{"w":390,"h":844},"hotspots":[]},{"id":"P20","group":"staff","title":"P20 ข้อความจากครอบครัว","img":"shots/P20.webp","size":{"w":390,"h":844},"hotspots":[{"x":130.9375,"y":780,"w":128.109375,"h":26,"to":"P20a","label":"ตอบกลับคุณสมใจ"}]},{"id":"P20a","group":"staff","title":"P20a แชทกับครอบครัว","img":"shots/P20a.webp","size":{"w":390,"h":844},"hotspots":[]},{"id":"P08","group":"staff","title":"P08 ยอดเงินวันนี้","img":"shots/P08.webp","size":{"w":390,"h":844},"hotspots":[{"x":115.421875,"y":612,"w":159.15625,"h":26,"to":"P15","label":"ส่งยอดเงินสด ฿99.00"},{"x":87.359375,"y":818,"w":20.28125,"h":18,"to":"P02","label":"งาน"},{"x":279.96875,"y":818,"w":25.0625,"h":18,"to":"P09","label":"บัญชี"}]},{"id":"P15","group":"staff","title":"P15 ส่งยอดเงินสดแล้ว","img":"shots/P15.webp","size":{"w":390,"h":844},"hotspots":[]},{"id":"P09","group":"staff","title":"P09 บัญชีเจ้าหน้าที่","img":"shots/P09.webp","size":{"w":390,"h":844},"hotspots":[{"x":85,"y":203,"w":240,"h":24,"to":"P09a","label":"ประวัติงาน"},{"x":85,"y":276,"w":240,"h":24,"to":"P08","label":"ยอดเงินและการส่งยอด"},{"x":160.109375,"y":682,"w":97.78125,"h":26,"to":"P01","label":"ออกจากระบบ"},{"x":87.75,"y":818,"w":19.484375,"h":18,"to":"P02","label":"งาน"},{"x":279.828125,"y":818,"w":25.34375,"h":18,"to":"P09","label":"บัญชี"}]},{"id":"P09a","group":"staff","title":"P09a ประวัติงาน","img":"shots/P09a.webp","size":{"w":390,"h":4000},"hotspots":[]},{"id":"A00","group":"admin","title":"A00 เข้าสู่ระบบ Admin","img":"shots/A00.webp","size":{"w":1440,"h":900},"hotspots":[{"x":773,"y":296.25,"w":414,"h":45,"to":"A01","label":"เข้าสู่ระบบ"}]},{"id":"A01","group":"admin","title":"A01 ภาพรวม","img":"shots/A01.webp","size":{"w":1440,"h":924},"hotspots":[{"x":60,"y":106.75,"w":164,"h":22.5,"to":"A01","label":"ภาพรวม"},{"x":60,"y":154.75,"w":126,"h":22.5,"to":"A02","label":"งานบริการ"},{"x":60,"y":202.75,"w":164,"h":22.5,"to":"A03","label":"ยอดเงิน"},{"x":60,"y":250.75,"w":164,"h":22.5,"to":"A04","label":"เจ้าหน้าที่"},{"x":60,"y":298.75,"w":126,"h":22.5,"to":"A05","label":"Family Connect"},{"x":60,"y":346.75,"w":164,"h":22.5,"to":"A06","label":"คู่ค้าชุมชน"},{"x":60,"y":866.75,"w":164,"h":22.5,"to":"A00","label":"ออกจากระบบ"}]},{"id":"A02","group":"admin","title":"A02 งานบริการ","img":"shots/A02.webp","size":{"w":1440,"h":1369},"hotspots":[{"x":60,"y":106.75,"w":164,"h":22.5,"to":"A01","label":"ภาพรวม"},{"x":60,"y":154.75,"w":126,"h":22.5,"to":"A02","label":"งานบริการ"},{"x":60,"y":202.75,"w":164,"h":22.5,"to":"A03","label":"ยอดเงิน"},{"x":60,"y":250,"w":164,"h":22,"to":"A04","label":"เจ้าหน้าที่"},{"x":60,"y":298.75,"w":126,"h":22.5,"to":"A05","label":"Family Connect"},{"x":60,"y":346.75,"w":164,"h":22.5,"to":"A06","label":"คู่ค้าชุมชน"},{"x":60,"y":1311.75,"w":164,"h":22.5,"to":"A00","label":"ออกจากระบบ"}]},{"id":"A03","group":"admin","title":"A03 ยอดเงิน","img":"shots/A03.webp","size":{"w":1440,"h":1227},"hotspots":[{"x":60,"y":106.75,"w":164,"h":22.5,"to":"A01","label":"ภาพรวม"},{"x":60,"y":154.75,"w":126,"h":22.5,"to":"A02","label":"งานบริการ"},{"x":60,"y":202.75,"w":164,"h":22.5,"to":"A03","label":"ยอดเงิน"},{"x":60,"y":250.75,"w":164,"h":22.5,"to":"A04","label":"เจ้าหน้าที่"},{"x":60,"y":298.75,"w":126,"h":22.5,"to":"A05","label":"Family Connect"},{"x":60,"y":346.75,"w":164,"h":22.5,"to":"A06","label":"คู่ค้าชุมชน"},{"x":60,"y":1169.75,"w":164,"h":22.5,"to":"A00","label":"ออกจากระบบ"}]},{"id":"A04","group":"admin","title":"A04 เจ้าหน้าที่","img":"shots/A04.webp","size":{"w":1440,"h":900},"hotspots":[{"x":60,"y":106.75,"w":164,"h":22.5,"to":"A01","label":"ภาพรวม"},{"x":60,"y":154.75,"w":126,"h":22.5,"to":"A02","label":"งานบริการ"},{"x":60,"y":202.75,"w":164,"h":22.5,"to":"A03","label":"ยอดเงิน"},{"x":60,"y":250.75,"w":164,"h":22.5,"to":"A04","label":"เจ้าหน้าที่"},{"x":60,"y":298.75,"w":126,"h":22.5,"to":"A05","label":"Family Connect"},{"x":60,"y":346.75,"w":164,"h":22.5,"to":"A06","label":"คู่ค้าชุมชน"},{"x":60,"y":842.75,"w":164,"h":22.5,"to":"A00","label":"ออกจากระบบ"}]},{"id":"A05","group":"admin","title":"A05 Family Connect","img":"shots/A05.webp","size":{"w":1440,"h":900},"hotspots":[{"x":60,"y":106.75,"w":164,"h":22.5,"to":"A01","label":"ภาพรวม"},{"x":60,"y":154.75,"w":126,"h":22.5,"to":"A02","label":"งานบริการ"},{"x":60,"y":202.75,"w":164,"h":22.5,"to":"A03","label":"ยอดเงิน"},{"x":60,"y":250.75,"w":164,"h":22.5,"to":"A04","label":"เจ้าหน้าที่"},{"x":60,"y":298.75,"w":126,"h":22.5,"to":"A05","label":"Family Connect"},{"x":60,"y":346.75,"w":164,"h":22.5,"to":"A06","label":"คู่ค้าชุมชน"},{"x":60,"y":842.75,"w":164,"h":22.5,"to":"A00","label":"ออกจากระบบ"}]},{"id":"A06","group":"admin","title":"A06 คู่ค้าชุมชน","img":"shots/A06.webp","size":{"w":1440,"h":1304},"hotspots":[{"x":60,"y":106.75,"w":164,"h":22.5,"to":"A01","label":"ภาพรวม"},{"x":60,"y":154.75,"w":126,"h":22.5,"to":"A02","label":"งานบริการ"},{"x":60,"y":202.75,"w":164,"h":22.5,"to":"A03","label":"ยอดเงิน"},{"x":60,"y":250.75,"w":164,"h":22.5,"to":"A04","label":"เจ้าหน้าที่"},{"x":60,"y":298.75,"w":126,"h":22.5,"to":"A05","label":"Family Connect"},{"x":60,"y":346.75,"w":164,"h":22.5,"to":"A06","label":"คู่ค้าชุมชน"},{"x":60,"y":1246.75,"w":164,"h":22.5,"to":"A00","label":"ออกจากระบบ"}]}];
+const EXTRA = {"C08": [["จำลองว่าชำระเงินแล้ว", "C09"]], "C33a": [["จำลองว่าชำระเงินแล้ว", "C34"]], "C03": [["สร้างบัญชี", "C04"]], "C13c": [["กลับไปประวัติการจอง", "C13b"]], "C15": [["กลับไปรายงานผล", "C11"]], "C29": [["กลับ Family Connect", "C28"]], "C30": [["กลับ Family Connect", "C28"]], "C31": [["บันทึกแล้วกลับ", "C28"]], "P12": [["ส่งรายงานแล้วกลับหน้าหลัก", "P02"]], "P13": [["ส่งคำขอแล้วกลับหน้าหลัก", "P02"]], "P14": [["กลับไปบันทึกการเยี่ยม", "P05"]], "P15": [["กลับหน้าแรก", "P02"]], "P17": [["บันทึกผลแล้ว", "P07"]], "P19": [["ประเมินแล้ว", "P07"]], "P20a": [["กลับไปรายการข้อความ", "P20"]], "P22": [["กลับหน้าหลัก", "P02"]], "P09a": [["กลับบัญชี", "P09"]]};
+const GROUPS = {customer:'แอปลูกค้า',staff:'แอปเจ้าหน้าที่',admin:'Web admin'};
+const SECTIONS = {"customer": [["เข้าสู่ระบบ", ["C01", "C02", "C03"]], ["หน้าหลัก", ["C04"]], ["จอง Care Visit", ["C05", "C06", "C07", "C08", "C09"]], ["การจองและติดตาม", ["C14", "C19", "C10", "C17", "C18", "C11", "C15"]], ["Family Mission", ["C20", "C21", "C22", "C23"]], ["Digital Buddy", ["C24", "C25", "C26", "C27"]], ["Family Connect", ["C28", "C29", "C30", "C31"]], ["แจ้งเตือนและบัญชี", ["C12", "C13", "C13a", "C13b", "C13c"]], ["Packet", ["C32", "C33", "C33a", "C34", "C35", "C36", "C37"]]], "staff": [["เข้าสู่ระบบ", ["P01"]], ["งานวันนี้", ["P02", "P03", "P10"]], ["ไปเยี่ยมและปิดงาน", ["P04", "P04b", "P11", "P05", "P21", "P06", "P07", "P07b"]], ["กรณีพิเศษ", ["P12", "P13", "P14", "P22"]], ["Family Mission / Digital Buddy", ["P16", "P17", "P18", "P19"]], ["ข้อความครอบครัว", ["P20", "P20a"]], ["ยอดเงินและบัญชี", ["P08", "P15", "P09", "P09a"]]], "admin": [["เข้าสู่ระบบ", ["A00"]], ["แดชบอร์ด", ["A01", "A02", "A03", "A04", "A05", "A06"]]]};
+const byId = Object.fromEntries(S.map(s => [s.id, s]));
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label = s => s.title.replace(/^\S+\s/, '');
+let cur = S[0].id, show = false, over = false;
+const $ = id => document.getElementById(id);
+
+function list(g){ return S.filter(s => s.group === g); }
+
+function renderNav(g){
+  const secs = SECTIONS[g];
+  let html = '', opts = '';
+  for (const [name, ids] of secs){
+    html += `<h2>${esc(name)}</h2>` + ids.filter(i => byId[i]).map(i => `<button data-id="${i}"><b>${i}</b><span>${esc(label(byId[i]))}</span></button>`).join('');
+    opts += `<optgroup label="${esc(name)}">` + ids.filter(i => byId[i]).map(i => `<option value="${i}">${esc(byId[i].title)}</option>`).join('') + '</optgroup>';
+  }
+  $('nav').innerHTML = html;
+  $('pick').innerHTML = opts;
+  $('grid').innerHTML = secs.flatMap(([, ids]) => ids).filter(i => byId[i]).map(i => `<button data-id="${i}"><div class="th"><img loading="lazy" src="${byId[i].img}" alt=""></div><b>${i}</b> ${esc(label(byId[i]))}</button>`).join('');
+}
+
+function order(g){ return SECTIONS[g].flatMap(([, ids]) => ids).filter(i => byId[i]); }
+
+function go(id, push = true){
+  const s = byId[id]; if (!s) return;
+  const g = s.group;
+  if (document.body.dataset.g !== g){ document.body.dataset.g = g; renderNav(g); }
+  cur = id;
+  for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.k === g);
+  for (const b of $('nav').querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.id === id);
+  $('nav').querySelector(`[data-id="${id}"]`)?.scrollIntoView({block:'nearest'});
+  $('pick').value = id;
+  const W = s.size.w, H = s.size.h;
+  const hs = s.hotspots.filter(h => byId[h.to] && h.to !== id).map(h => {
+    const padY = Math.max(0, (44 - h.h) / 2), padX = h.w < 300 ? 10 : 0;
+    const x = Math.max(0, h.x - padX), y = Math.max(0, h.y - padY), w = Math.min(W - x, h.w + padX * 2), hh = h.h + padY * 2;
+    return `<button class="hs" data-to="${h.to}" title="${esc(h.label)} → ${esc(byId[h.to].title)}" aria-label="${esc(h.label)} ไปหน้า ${esc(byId[h.to].title)}" style="left:${x / W * 100}%;top:${y / H * 100}%;width:${w / W * 100}%;height:${hh / H * 100}%"></button>`;
+  }).join('');
+  const inner = `<div class="scr${show ? ' show' : ''}" id="scr"><div class="in"><img src="${s.img}" alt="${esc(s.title)}" width="${W}" height="${H}">${hs}</div></div>`;
+  $('frame').className = g === 'admin' ? 'browser' : 'phone';
+  $('frame').innerHTML = (g === 'admin' ? `<div class="url">admin.postcare / ${esc(label(s))}</div>` : '') + inner;
+  $('code').textContent = s.id + ' · ' + GROUPS[g];
+  $('name').textContent = label(s);
+  $('sub').textContent = H > (g === 'admin' ? 900 : 844) ? 'หน้านี้ยาว เลื่อนในจอเพื่อดูส่วนล่าง' : '';
+  const seen = new Set();
+  const links = [...s.hotspots.filter(h => byId[h.to] && h.to !== id).map(h => [h.label, h.to]), ...(EXTRA[id] || [])]
+    .filter(([l, t]) => { const k = l + t; if (seen.has(k)) return false; seen.add(k); return true; });
+  $('links').innerHTML = links.length ? links.map(([l, t]) => `<button data-to="${t}"><span>${esc(l)}</span><span>${t} ›</span></button>`).join('') : '<p>หน้านี้ไม่มีปุ่มที่ไปหน้าอื่น ใช้ปุ่มถัดไปหรือเลือกจากรายการ</p>';
+  const o = order(g), i = o.indexOf(id);
+  $('prev').disabled = i <= 0; $('next').disabled = i >= o.length - 1;
+  $('prev').dataset.to = o[i - 1] || ''; $('next').dataset.to = o[i + 1] || '';
+  if (push && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  try { localStorage.setItem('pc-proto', id); } catch (e) {}
+}
+
+function setOver(v){ over = v; document.body.classList.toggle('over', v); $('ov').setAttribute('aria-pressed', v); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-to],[data-id],[data-k]');
+  if (t?.dataset.to){ setOver(false); go(t.dataset.to); return; }
+  if (t?.dataset.id){ setOver(false); go(t.dataset.id); return; }
+  if (t?.dataset.k){ go(order(t.dataset.k)[0]); return; }
+  const scr = e.target.closest('#scr');
+  if (scr && !show){ scr.classList.remove('flash'); void scr.offsetWidth; scr.classList.add('flash'); }
+});
+$('pick').addEventListener('change', e => go(e.target.value));
+$('hot').addEventListener('click', () => { show = !show; $('hot').setAttribute('aria-pressed', show); $('scr')?.classList.toggle('show', show); });
+$('ov').addEventListener('click', () => setOver(!over));
+document.addEventListener('keydown', e => {
+  if (e.target.matches('select,input')) return;
+  if (e.key === 'ArrowRight' && !$('next').disabled) go($('next').dataset.to);
+  if (e.key === 'ArrowLeft' && !$('prev').disabled) go($('prev').dataset.to);
+});
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (byId[h] && h !== cur) go(h, false); });
+
+let start = location.hash.slice(1);
+if (!byId[start]) { try { start = localStorage.getItem('pc-proto'); } catch (e) {} }
+if (!byId[start]) start = 'C01';
+renderNav(byId[start].group);
+document.body.dataset.g = byId[start].group;
+go(start);
+}
+</script>
+</body>
+</html>
